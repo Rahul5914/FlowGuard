@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 
 import { PlanStrip } from '../components/PlanStrip.tsx';
+import { formatDueDate } from '../lib/format.ts';
 import { navigate } from '../lib/router.tsx';
 import { FIELD_ORDER, LIMITS, isPastDate } from '../lib/validation.ts';
 import type { FieldName } from '../lib/validation.ts';
@@ -155,17 +156,24 @@ export function ProjectForm() {
             <Field
               id={ids.dueDate}
               label={LABELS.dueDate}
+              hint="Use the calendar or follow the order shown."
               error={errors.dueDate}
               note={
-                !errors.dueDate && isPastDate(values.dueDate) ? (
-                  <p className="field__note">This date is in the past. You can still save it.</p>
-                ) : undefined
+                <>
+                  <p className="field__note" role="status" id={ids.dueDate + '-written'} aria-atomic="true">
+                    {formatDueDate(values.dueDate)}
+                  </p>
+                  {!errors.dueDate && isPastDate(values.dueDate) && (
+                    <p className="field__note">This date is in the past. You can still save it.</p>
+                  )}
+                </>
               }
             >
               {(aria) => (
                 <input
                   {...aria}
                   type="date"
+                  aria-describedby={[aria['aria-describedby'], ids.dueDate + '-written'].filter(Boolean).join(' ')}
                   name="dueDate"
                   value={values.dueDate}
                   onChange={(event) => setField('dueDate', event.target.value)}

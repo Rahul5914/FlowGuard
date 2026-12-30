@@ -66,6 +66,31 @@ test('ordinary happy-path test: a valid project is saved with a pending teammate
 // pointed at another build.
 const fixedOnly = { skip: external ? 'only the happy-path test runs against an external build' : false };
 
+for (const width of [390, 1280]) {
+  test('inline date confirmation survives email rejection at ' + width, fixedOnly, async () => {
+    const page = await freshPage({ width, height: 844 });
+    try {
+      await page.goto(`${origin}/projects/new`);
+      await fillValidProject(page);
+      const date = page.getByLabel('Due date', { exact: true });
+      const note = page.locator('form [role="status"][id$="-written"]');
+      assert.equal(await note.count(), 1);
+      assert.equal(await note.isVisible(), true);
+      assert.equal(await note.textContent(), '15 March 2027');
+      assert.ok((await date.getAttribute('aria-describedby'))?.split(' ').includes((await note.getAttribute('id'))!));
+      await date.fill('2027-04-03');
+      await page.getByLabel('Teammate email', { exact: true }).fill('priya.shah@example');
+      await page.getByRole('button', { name: 'Create project' }).click();
+      await page.getByRole('alert').waitFor();
+      assert.equal(await note.textContent(), '3 April 2027');
+      await date.fill('');
+      assert.equal(await note.textContent(), '');
+    } finally {
+      await page.context().close();
+    }
+  });
+}
+
 test('a rejected submission explains itself, keeps every field and moves focus', fixedOnly, async () => {
   const page = await freshPage();
   await page.goto(`${origin}/projects/new`);
