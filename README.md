@@ -21,7 +21,7 @@ repair it without a human.
 
 > **Status.** The fixed example passes on Windows with Chrome. Local
 > `chainctl checks validate .` accepted the configuration. A hosted Chainguard
-> run and real Firedrill sessions remain pending. See the [Windows verification](docs/windows.md)
+> run remains pending. See the [Windows verification](docs/windows.md)
 > and the [original Linux results](docs/verification-results.md).
 
 ## Quick start (about 5 minutes)
@@ -260,8 +260,8 @@ For a red-then-green pull request that holds up to scrutiny:
 two or three AI users on desktop and mobile, the fixed app, authentic replays, a
 journey for whatever really stopped them, the fix, and a second run of the same
 goal. It comes with a blank [evidence template](docs/firedrill-evidence-template.md).
-No Firedrill session has been run for this repository yet, so there is no
-Firedrill evidence in it.
+Read the [matched Firedrill runs](docs/firedrill-date.md) for the date-entry
+finding, the inline confirmation and the two-device retest.
 
 ## Troubleshooting
 

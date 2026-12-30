@@ -13,8 +13,7 @@ a FlowGuard journey, fix it, and show with a second run that the fix worked.
   handful of sessions.
 - If the AI users find nothing, say so, and try another realistic goal. A clean
   run is a result.
-- No Firedrill session has been run for this repository yet. Every result table
-  below is a blank template.
+- See [the completed date-entry study](firedrill-date.md) for measured results.
 
 Commands and screen names in this document come from the Firedrill docs as read
 on 2026-12-29 (see [platform-verification.md](platform-verification.md)). They

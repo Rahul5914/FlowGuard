@@ -31,8 +31,8 @@ Playwright runs locally or in CI, never inside the public site.
 
 The original Linux notes are historical. The Windows run used a scratch
 copy of chainctl. Running the CLI on another computer requires installing
-it separately. A real Chainguard PR and authentic Firedrill evidence are
-still needed. No demonstration here is a Firedrill discovery.
+it separately. A real Chainguard PR is still needed. See the separate
+[Firedrill study](firedrill-date.md) for the follow-up runs.
 
 ## Observed Windows results
 
