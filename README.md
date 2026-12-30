@@ -2,7 +2,7 @@
 
 **A Chainguard Check that fails a pull request when users can no longer recover from a mistake without losing their work.**
 
-**[Watch the 3-minute demo on YouTube](https://youtu.be/YyiJ-B9_O6c)** · [Failed PR check at 1:10](https://youtu.be/YyiJ-B9_O6c?t=70) · [Fix and passing run at 1:40](https://youtu.be/YyiJ-B9_O6c?t=100) · [Firedrill retest at 2:10](https://youtu.be/YyiJ-B9_O6c?t=130)
+**[Watch the 2:52 demo narrated by Rahul on YouTube](https://youtu.be/nS7sE_bZ2U8)** · [Failed PR check at 1:02](https://youtu.be/nS7sE_bZ2U8?t=62) · [Fix and passing run at 1:38](https://youtu.be/nS7sE_bZ2U8?t=98) · [Firedrill test at 2:04](https://youtu.be/nS7sE_bZ2U8?t=124)
 
 Happy-path tests fill in a form correctly and see it save. Real users mistype an
 email, get an error, fix it, and expect everything else they typed to still be
