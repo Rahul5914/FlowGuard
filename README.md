@@ -2,6 +2,8 @@
 
 **A Chainguard Check that fails a pull request when users can no longer recover from a mistake without losing their work.**
 
+**[Watch the 3-minute demo on YouTube](https://youtu.be/YyiJ-B9_O6c)** · [Failed PR check at 1:10](https://youtu.be/YyiJ-B9_O6c?t=70) · [Fix and passing run at 1:40](https://youtu.be/YyiJ-B9_O6c?t=100) · [Firedrill retest at 2:10](https://youtu.be/YyiJ-B9_O6c?t=130)
+
 Happy-path tests fill in a form correctly and see it save. Real users mistype an
 email, get an error, fix it, and expect everything else they typed to still be
 there. When a change breaks that, the happy-path suite stays green.
