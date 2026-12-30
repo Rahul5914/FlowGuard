@@ -77,6 +77,16 @@ for (const width of [390, 1280]) {
       assert.equal(await note.count(), 1);
       assert.equal(await note.isVisible(), true);
       assert.equal(await note.textContent(), '15 March 2027');
+      // Firedrill found that the summary sat below the submit button on a
+      // phone. Text anywhere in the DOM is insufficient for this regression.
+      const inputBox = await date.boundingBox();
+      const noteBox = await note.boundingBox();
+      const submitBox = await page.getByRole('button', { name: 'Create project' }).boundingBox();
+      assert.ok(inputBox && noteBox && submitBox);
+      const gap = noteBox.y - (inputBox.y + inputBox.height);
+      assert.ok(gap >= -1 && gap <= 32, 'Keep the readable date directly below the date control');
+      assert.ok(noteBox.y + noteBox.height <= submitBox.y, 'Show the date before the submit button');
+      assert.ok(noteBox.x >= 0 && noteBox.x + noteBox.width <= width + 1, 'Keep the date on screen horizontally');
       assert.ok((await date.getAttribute('aria-describedby'))?.split(' ').includes((await note.getAttribute('id'))!));
       await date.fill('2027-04-03');
       await page.getByLabel('Teammate email', { exact: true }).fill('priya.shah@example');

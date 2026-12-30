@@ -1,9 +1,8 @@
 # Chainguard Checks for the FlowGuard repository.
 #
-# Local Windows validation passed. Hosted microVM execution still needs a PR.
+# See PR #1 for hosted runs before and after the form fix.
 #
-# On a pull request these appear as "presubmit / ci / journeys" and
-# "presubmit / ci / unit".
+# The date check is independent so a journey failure cannot hide its result.
 version: 1
 
 environment:
@@ -30,6 +29,19 @@ checks:
         cmd: node flowguard/bin/flowguard.mjs doctor
       - name: run the journeys
         cmd: node flowguard/bin/flowguard.mjs run
+    timeout: 15m
+    network:
+      egress: [registry.npmjs.org]
+
+  date-recovery:
+    description: Check the written date on phone and laptop after an email error, including an ambiguous day and month.
+    steps:
+      - name: install the demo app
+        cmd: npm ci
+      - name: install browser tooling
+        cmd: npm ci --omit=dev --prefix flowguard
+      - name: verify the Firedrill date fix
+        cmd: npm run test:date
     timeout: 15m
     network:
       egress: [registry.npmjs.org]

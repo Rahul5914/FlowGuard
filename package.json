@@ -22,6 +22,7 @@
     "typecheck": "node scripts/typecheck.mjs",
     "test": "node scripts/test.mjs",
     "test:unit": "node scripts/test.mjs unit",
+    "test:date": "node --test --test-name-pattern=\"inline date confirmation\" tests/taskpilot.test.ts",
     "demo:regress": "node scripts/regression.mjs apply",
     "demo:fix": "node scripts/regression.mjs revert",
     "demo:status": "node scripts/regression.mjs status",
