@@ -1,0 +1,24 @@
+# FlowGuard journey. Check it with: node flowguard/bin/flowguard.mjs validate
+#
+# This file ends in ".example", so the runner ignores it. Copy it to a name that
+# ends in ".yaml", replace the labels with the ones in your app, and run:
+#   node flowguard/bin/flowguard.mjs run
+
+flowguard: 1
+journey: Recover from an invalid email
+goal: Sign up with a name and an email address, fixing a mistyped email without retyping the name.
+viewports: [ desktop, mobile ]
+finding:
+  observed: After submitting a mistyped email, the name field was empty again.
+  expected: Only the email needs fixing. Everything else the user typed is still there.
+steps:
+  - visit: /signup
+  - fill: { label: Full name, value: Sam Rivera }
+  - fill: { label: Email, value: sam.rivera@example }
+  - rememberFields: [ Full name ]
+  - click: { role: button, name: Create account }
+  - expectText: Enter a valid email address
+  - expectFieldsKept
+  - fill: { label: Email, value: sam.rivera@example.test }
+  - click: { role: button, name: Create account }
+  - expectText: Welcome, Sam

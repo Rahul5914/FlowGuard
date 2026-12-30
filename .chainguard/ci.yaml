@@ -1,0 +1,50 @@
+# Chainguard Checks for the FlowGuard repository.
+#
+# Local Windows validation passed. Hosted microVM execution still needs a PR.
+#
+# On a pull request these appear as "presubmit / ci / journeys" and
+# "presubmit / ci / unit".
+version: 1
+
+environment:
+  # nodejs-22 and npm run the checks. chromium is the browser FlowGuard drives.
+  # These three names are the ones the Chainguard docs use for browser tests.
+  packages: [nodejs-22, npm, chromium]
+  vars:
+    # Use the packaged Chromium. Nothing is downloaded from a browser CDN, so
+    # the only host these checks reach is the npm registry.
+    FLOWGUARD_CHROMIUM_PATH: /usr/bin/chromium
+
+checks:
+  journeys:
+    description: >-
+      FlowGuard recovery journeys against the TaskPilot demo app. Fails when a
+      user cannot recover from an input mistake without losing valid work, and
+      points at the journey file and line of the first broken step.
+    steps:
+      - name: install the demo app
+        cmd: npm ci
+      - name: install flowguard
+        cmd: npm ci --omit=dev --prefix flowguard
+      - name: check the browser
+        cmd: node flowguard/bin/flowguard.mjs doctor
+      - name: run the journeys
+        cmd: node flowguard/bin/flowguard.mjs run
+    timeout: 15m
+    network:
+      egress: [registry.npmjs.org]
+
+  unit:
+    description: Type checks, and the tests of the journey format, config and patch tooling that need no browser.
+    steps:
+      - name: install the repository
+        cmd: npm ci
+      - name: install flowguard
+        cmd: npm ci --prefix flowguard
+      - name: type check
+        cmd: npm run typecheck
+      - name: unit tests
+        cmd: npm run test:unit
+    timeout: 10m
+    network:
+      egress: [registry.npmjs.org]

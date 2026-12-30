@@ -1,0 +1,21 @@
+{
+  "$comment": "FlowGuard configuration. Save as flowguard.config.json in the folder you run the check from. Paths are relative to this file.",
+  "baseUrl": "http://127.0.0.1:3000",
+  "journeys": "journeys",
+  "server": {
+    "command": "npm start",
+    "cwd": ".",
+    "readyPath": "/",
+    "startTimeoutMs": 120000
+  },
+  "report": {
+    "dir": "flowguard-report",
+    "screenshots": "on-failure",
+    "maskFields": false
+  },
+  "timeouts": {
+    "stepMs": 5000,
+    "journeyMs": 60000,
+    "settleMs": 250
+  }
+}

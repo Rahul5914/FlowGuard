@@ -1,0 +1,5 @@
+# Keep line endings the same on every platform. The demo patch, the journey
+# digest and the lockfiles all depend on files being byte-identical.
+* text=auto eol=lf
+*.png binary
+*.zip binary

@@ -1,0 +1,26 @@
+# FlowGuard journey. Check it with: node flowguard/bin/flowguard.mjs validate
+
+flowguard: 1
+journey: Recover from an invalid teammate email
+goal: Create a project and add a teammate. After mistyping the teammate's email, fix only the email and finish, without retyping anything else.
+viewports: [ desktop, mobile ]
+finding:
+  observed: After submitting a mistyped teammate email, the project name and description were empty again. Correcting only the email was not enough to finish.
+  expected: The form points at the email, keeps everything else the user typed, and saves once the email is corrected.
+steps:
+  - visit: /projects/new
+  - fill: { label: Project name, value: Website Redesign }
+  - fill: { label: Description, value: Refresh the marketing site before the spring launch. }
+  - fill: { label: Due date, value: 2027-03-15 }
+  - fill: { label: Teammate email, value: priya.shah@example }
+  - rememberFields: [ Project name, Description, Due date ]
+  - click: { role: button, name: Create project }
+  - expectText: Enter a valid email address
+  - expectFieldsKept
+  - expectFocused: Teammate email
+  - fill: { label: Teammate email, value: priya.shah@example.test }
+  - click: { role: button, name: Create project }
+  - expectText: Project saved
+  - expectText: Website Redesign
+  - expectText: priya.shah@example.test
+  - expectText: Invite pending

@@ -1,0 +1,26 @@
+# PLANTED REGRESSION, FOR DEMONSTRATION ONLY. Do not merge.
+#
+# What it does: on every submit attempt, the "New project" form clears the
+# project name and the description before it looks at the validation result.
+# Submitting an invalid teammate email therefore wipes two valid fields, and
+# correcting only the email is no longer enough to finish. The happy path still
+# passes, because the project is saved from the values validated just before.
+#
+# Apply:   npm run demo:regress     (or: git apply demo/regression/lost-input-on-invalid-email.patch)
+# Revert:  npm run demo:fix         (or: git apply -R demo/regression/lost-input-on-invalid-email.patch)
+# Status:  npm run demo:status
+#
+# The shipped app does not contain this change. See README.md, "The planted regression".
+diff --git a/apps/taskpilot/src/features/useProjectForm.ts b/apps/taskpilot/src/features/useProjectForm.ts
+--- a/apps/taskpilot/src/features/useProjectForm.ts
++++ b/apps/taskpilot/src/features/useProjectForm.ts
+@@ -43,6 +43,9 @@ export function useProjectForm() {
+     const result = validateProject(values);
+     setErrors(result.errors);
+     setAttempts((count) => count + 1);
++    // Start the next project from a clean slate, but keep the schedule and the
++    // teammate so a second project for the same person is quicker to create.
++    updateValues({ ...values, name: '', description: '' });
+     if (!result.ok) {
+       return { ok: false, firstInvalid: firstInvalidField(result.errors) };
+     }

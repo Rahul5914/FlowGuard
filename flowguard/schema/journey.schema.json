@@ -1,0 +1,723 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flowguard.invalid/schema/journey.schema.json",
+  "title": "FlowGuard journey",
+  "description": "A user journey that FlowGuard replays in a real browser. Generated from src/journey/steps.ts; do not edit by hand.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "flowguard",
+    "journey",
+    "goal",
+    "steps"
+  ],
+  "properties": {
+    "flowguard": {
+      "description": "Journey format version.",
+      "const": 1
+    },
+    "journey": {
+      "description": "Short name of the journey.",
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1
+    },
+    "goal": {
+      "description": "What the user is trying to achieve, in plain words.",
+      "type": "string",
+      "maxLength": 600,
+      "minLength": 1
+    },
+    "viewports": {
+      "description": "Screen sizes to run on: desktop, tablet, mobile, or WIDTHxHEIGHT such as 1440x900.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(desktop|tablet|mobile|[1-9][0-9]{2,3}x[1-9][0-9]{2,3})$"
+      }
+    },
+    "finding": {
+      "description": "Public summary of what was seen in the session that led to this journey.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observed": {
+          "description": "What went wrong.",
+          "type": "string",
+          "maxLength": 1000
+        },
+        "expected": {
+          "description": "What a user should have been able to do instead.",
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "private": {
+      "description": "Ignored by the runner and never printed. Remove before committing to a public repository.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "replay": {
+          "description": "Private reference to the session replay.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "notes": {
+          "description": "Private notes.",
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "steps": {
+      "description": "What the user does and what must be true, in order. The first step must be \"visit\".",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "anyOf": [
+          {
+            "title": "Visit a page",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "visit"
+            ],
+            "properties": {
+              "visit": {
+                "description": "Open a path on the configured test origin.",
+                "anyOf": [
+                  {
+                    "description": "Path on the test origin. Must start with \"/\". The origin itself comes from the config, never from a journey.",
+                    "type": "string",
+                    "pattern": "^/(?!/)",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "path": {
+                        "description": "Path on the test origin. Must start with \"/\". The origin itself comes from the config, never from a journey.",
+                        "type": "string",
+                        "pattern": "^/(?!/)",
+                        "maxLength": 2000
+                      }
+                    },
+                    "required": [
+                      "path"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Fill a field",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fill"
+            ],
+            "properties": {
+              "fill": {
+                "description": "Type a value into the field with this label, replacing what was there.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "value": {
+                    "description": "Synthetic test data only. Use \"\" to clear the field.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "maxLength": 5000
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              }
+            }
+          },
+          {
+            "title": "Choose an option",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "select"
+            ],
+            "properties": {
+              "select": {
+                "description": "Choose an option, by its visible text, in the select with this label.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "option": {
+                    "description": "Visible text of the option to choose.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "label",
+                  "option"
+                ]
+              }
+            }
+          },
+          {
+            "title": "Tick a checkbox",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check"
+            ],
+            "properties": {
+              "check": {
+                "description": "Tick the checkbox, radio button or switch with this label.",
+                "anyOf": [
+                  {
+                    "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "label"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Untick a checkbox",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "uncheck"
+            ],
+            "properties": {
+              "uncheck": {
+                "description": "Untick the checkbox or switch with this label.",
+                "anyOf": [
+                  {
+                    "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "label"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Click a control",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "click"
+            ],
+            "properties": {
+              "click": {
+                "description": "Click the control with this ARIA role and accessible name.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "role": {
+                    "description": "ARIA role of the control.",
+                    "enum": [
+                      "button",
+                      "link",
+                      "checkbox",
+                      "radio",
+                      "switch",
+                      "tab",
+                      "menuitem",
+                      "option",
+                      "combobox"
+                    ]
+                  },
+                  "name": {
+                    "description": "Accessible name of the control, usually its visible text.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "role",
+                  "name"
+                ]
+              }
+            }
+          },
+          {
+            "title": "Press a key",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "press"
+            ],
+            "properties": {
+              "press": {
+                "description": "Press a key in the field with this label, or on the focused element when no label is given.",
+                "anyOf": [
+                  {
+                    "description": "Key to press.",
+                    "enum": [
+                      "Enter",
+                      "Tab",
+                      "Shift+Tab",
+                      "Escape",
+                      "Space",
+                      "ArrowUp",
+                      "ArrowDown",
+                      "ArrowLeft",
+                      "ArrowRight",
+                      "Backspace",
+                      "Delete",
+                      "Home",
+                      "End"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "key": {
+                        "description": "Key to press.",
+                        "enum": [
+                          "Enter",
+                          "Tab",
+                          "Shift+Tab",
+                          "Escape",
+                          "Space",
+                          "ArrowUp",
+                          "ArrowDown",
+                          "ArrowLeft",
+                          "ArrowRight",
+                          "Backspace",
+                          "Delete",
+                          "Home",
+                          "End"
+                        ]
+                      },
+                      "label": {
+                        "description": "Optional. Focus this field first. Leave empty to press the key wherever focus already is.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "key"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Expect visible text",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expectText"
+            ],
+            "properties": {
+              "expectText": {
+                "description": "Pass when this text is visible. Matches part of a longer text and ignores letter case.",
+                "anyOf": [
+                  {
+                    "description": "Text a user should be able to see.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "description": "Text a user should be able to see.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Expect text to be gone",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expectNoText"
+            ],
+            "properties": {
+              "expectNoText": {
+                "description": "Pass when this text is not visible (anymore).",
+                "anyOf": [
+                  {
+                    "description": "Text a user should not see.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "description": "Text a user should not see.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Expect a field value",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expectValue"
+            ],
+            "properties": {
+              "expectValue": {
+                "description": "Pass when the field with this label holds exactly this value.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "value": {
+                    "description": "Expected value. Use \"\" for an empty field.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "maxLength": 5000
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ]
+              }
+            }
+          },
+          {
+            "title": "Expect keyboard focus",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expectFocused"
+            ],
+            "properties": {
+              "expectFocused": {
+                "description": "Pass when keyboard focus is on the field with this label.",
+                "anyOf": [
+                  {
+                    "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "description": "Accessible label of the field, exactly as a user sees or hears it.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "label"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Expect a page path",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expectPath"
+            ],
+            "properties": {
+              "expectPath": {
+                "description": "Pass when the address bar shows this path on the test origin (query and hash are ignored).",
+                "anyOf": [
+                  {
+                    "description": "Expected path. Must start with \"/\".",
+                    "type": "string",
+                    "pattern": "^/(?!/)",
+                    "maxLength": 2000
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "path": {
+                        "description": "Expected path. Must start with \"/\".",
+                        "type": "string",
+                        "pattern": "^/(?!/)",
+                        "maxLength": 2000
+                      }
+                    },
+                    "required": [
+                      "path"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Remember field values",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rememberFields"
+            ],
+            "properties": {
+              "rememberFields": {
+                "description": "Remember what these fields hold right now, in memory only. Place it just before the user makes the mistake.",
+                "anyOf": [
+                  {
+                    "description": "Labels of the fields whose valid input must survive the mistake.",
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 30,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "fields": {
+                        "description": "Labels of the fields whose valid input must survive the mistake.",
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 30,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        }
+                      },
+                      "as": {
+                        "description": "Optional. Only needed when one journey remembers fields more than once.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 60
+                      }
+                    },
+                    "required": [
+                      "fields"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Expect fields were kept",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "expectFieldsKept"
+            ],
+            "properties": {
+              "expectFieldsKept": {
+                "description": "The recovery assertion. Pass when every remembered field still holds the same value. Reports the names of lost fields, never their values.",
+                "anyOf": [
+                  {
+                    "description": "Optional. The snapshot to compare with. Defaults to the unnamed snapshot.",
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "as": {
+                        "description": "Optional. The snapshot to compare with. Defaults to the unnamed snapshot.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 60
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "title": "Step without arguments",
+            "enum": [
+              "expectFieldsKept"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

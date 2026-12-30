@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+
+# FlowGuard results: local evidence. Screenshots can show whatever was on screen.
+flowguard-report/
+
+# Scratch space of "npm run verify"
+.verify/
+
+# Private material: never commit recordings, replays, exports with private notes, or secrets
+.env
+.env.*
+!.env.example
+*.har
+recordings/
+replays/
+private/
+
+# Packaging output
+*.zip
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

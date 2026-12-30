@@ -1,0 +1,29 @@
+{
+  "name": "flowguard-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FlowGuard: recovery-journey regression checks for web apps. Copy this folder into a repository and run it locally or in Chainguard Checks.",
+  "type": "module",
+  "bin": {
+    "flowguard": "bin/flowguard.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "flowguard": "node bin/flowguard.mjs",
+    "doctor": "node bin/flowguard.mjs doctor",
+    "browser:install": "node node_modules/playwright-core/cli.js install chromium",
+    "typecheck": "tsc -p tsconfig.json",
+    "schema": "node bin/flowguard.mjs schema --write",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}

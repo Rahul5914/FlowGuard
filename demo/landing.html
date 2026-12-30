@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowGuard · Form recovery tests</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 5% 30px;color:#162133;background:#f7f8fb;font:16px/1.55 system-ui,sans-serif}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid #d7dce6}header b{font-size:22px;letter-spacing:-1px}i,a{color:#3e47bb;font-style:normal}a{font-weight:650;text-underline-offset:4px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:62px 0}h1{font-size:clamp(38px,4.6vw,63px);line-height:1.04;letter-spacing:-.06em;margin:15px 0 22px}
+p,footer{color:#49576b}small{font:bold 12px monospace;color:#444ebf;letter-spacing:1px}button,.cta{display:inline-block;padding:11px 15px;font:600 15px system-ui;background:white;color:#343d53;border:1px solid #ccd3e0;border-radius:9px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],.cta{background:#363fc1;color:white;border-color:#363fc1}
+section{background:#fff;border:1px solid #dce0eb;box-shadow:0 14px 35px #243c7310;padding:22px;border-radius:18px;min-width:0}
+h2{font-size:20px;letter-spacing:-.5px}section p{font-size:14px}section .row{padding:9px 0;border-bottom:1px solid #e5e8ef;font-size:15px}code{font-size:13px;overflow-wrap:anywhere}#outcome{margin:20px 0 0;font-size:19px}nav{justify-content:flex-start;margin-top:24px}
+article{background:#121b32;color:#edf2ff;border-radius:16px;padding:24px}article p{color:#bdc8e2;max-width:690px}article a{color:#bfd0ff}article h2{margin:0}footer{font-size:14px}
+@media(max-width:820px){main{display:block;padding:30px 0}section{margin-top:26px;padding:16px}header a{font-size:14px}}
+</style></head><body>
+<header><b><i>[●]</i> FlowGuard</b><a href="/builder/">Journey builder ↗</a></header>
+<main><div><small>PLAYWRIGHT · RECOVERY TESTING</small>
+<h1>One typo.<br>Two fields lost.</h1>
+<p>A teammate’s email is invalid. TaskPilot shows an error, but quietly clears the project name and description. A test with a valid email passes on both versions.</p>
+<p>FlowGuard remembers the valid fields and checks them again after the error.</p>
+<nav><a class="cta" href="/builder/">Build a test →</a><a href="/projects/new">Try the fixed form</a></nav></div>
+<section><small>RECORDED RUNS · WINDOWS / CHROME</small>
+<h2>After the first submit</h2>
+<div><button aria-pressed="true" id="bad">Planted bug</button> <button aria-pressed="false" id="good">Fixed app</button></div>
+<div aria-live="polite"><p id="outcome"></p><div id="fields"></div><p id="desc"></p></div>
+<code>expectFieldsKept · line 19</code></section></main>
+<article><h2>Inspect the evidence</h2><p>These are local Playwright runs of a deliberately introduced bug and its fix. Both used the same journey files. Open either JSON file in the builder’s “Read a report” view.</p>
+<nav><a href="/before.json" download>Failed report ↓</a><a href="/after.json" download>Fixed report ↓</a><a href="/journey.yaml" download>Journey YAML ↓</a></nav></article>
+<footer>TaskPilot stores demo data in this browser. Use sample details.<a href="/projects/new">Open TaskPilot ↗</a></footer>
+<script>
+const proof=__PROOF__;
+function select(good){
+ const run=proof[good?1:0], get=id=>document.getElementById(id);
+ get('bad').setAttribute('aria-pressed',!good);get('good').setAttribute('aria-pressed',good);
+ get('outcome').textContent=good?'✓ Recovery passed':'× Recovery failed';
+ get('outcome').style.color=good?'#08724b':'#b42331';
+ get('fields').replaceChildren();
+ for (const name of ['Project name','Description','Due date']){
+ const row=document.createElement('div'),result=document.createElement('b');row.className='row';
+ const lost=run.lost.includes(name);result.textContent=lost?'Cleared':'Kept';result.style.color=lost?'#b42331':'#08724b';row.append(name,result);get('fields').append(row)}
+ get('desc').textContent=run.count+' browser sizes · '+run.digest.slice(0,12)+' · '+(good?'Correct the email and finish.':'The user has to enter valid data again.')
+}
+document.getElementById('good').onclick=()=>select(true);document.getElementById('bad').onclick=()=>select(false);select(false);
+</script></body></html>

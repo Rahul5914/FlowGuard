@@ -1,0 +1,26 @@
+# FlowGuard journey. Check it with: node flowguard/bin/flowguard.mjs validate
+
+flowguard: 1
+journey: Book a repair and fix a mistyped contact
+goal: Book a bike repair for a preferred day. After mistyping the contact details, fix only those and finish without describing the problem again.
+viewports: [ mobile, desktop ]
+finding:
+  observed: When the contact details were rejected, the page came back with the name, bike type, problem and day gone.
+  expected: The page keeps what was typed and only asks for a contact we can use.
+steps:
+  - visit: /
+  - fill: { label: Your name, value: Robin Okafor }
+  - select: { label: Bike type, option: E-bike }
+  - fill: { label: What needs fixing, value: Rear brake squeals and the chain skips in third gear. }
+  - fill: { label: Preferred day, value: 2027-04-12 }
+  - check: Message me when it is ready
+  - fill: { label: Email or mobile number, value: robin.okafor }
+  - rememberFields: [ Your name, Bike type, What needs fixing, Preferred day, Message me when it is ready ]
+  - click: { role: button, name: Request booking }
+  - expectText: Enter an email address or a mobile number we can reach you on
+  - expectFieldsKept
+  - fill: { label: Email or mobile number, value: robin.okafor@example.test }
+  - click: { role: button, name: Request booking }
+  - expectText: Repair requested
+  - expectText: Thanks, Robin Okafor
+  - expectText: Rear brake squeals

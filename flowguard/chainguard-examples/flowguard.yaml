@@ -1,0 +1,50 @@
+# FlowGuard recovery journeys as a Chainguard Check.
+#
+# Drop-in file. It brings its own environment, so it does not touch checks you
+# already have. Where it goes depends on your layout (a repository uses one):
+#
+#   directory layout, or no Checks config yet:   .chainguard/ci/flowguard.yaml
+#   single-file layout (.chainguard/ci.yaml):     .chainguard/flowguard.yaml
+#
+# On a pull request it appears as "presubmit / flowguard / journeys".
+# See flowguard/chainguard-examples/README.md for the copy commands and for
+# merging by hand instead.
+#
+# STATUS: follows the public Chainguard Checks documentation. Validate it in
+# your repository with "chainctl checks validate ." before you rely on it.
+version: 1
+
+environment:
+  # nodejs-22 and npm run the check. chromium is the browser it drives.
+  # Add whatever your app needs to build and start.
+  packages: [nodejs-22, npm, chromium]
+  vars:
+    # Use the packaged Chromium; nothing is downloaded from a browser CDN.
+    FLOWGUARD_CHROMIUM_PATH: /usr/bin/chromium
+
+checks:
+  journeys:
+    description: >-
+      FlowGuard replays user journeys in a real browser against a local test
+      server and fails when a user cannot recover from a mistake without losing
+      valid work. Points at the journey file and line of the first broken step.
+    steps:
+      # CHANGE: install your app's dependencies. Remove this step if "server.command"
+      # in flowguard.config.json needs none.
+      - name: install the app
+        cmd: npm ci
+      - name: install flowguard
+        cmd: npm ci --omit=dev --prefix flowguard
+      # Fails early, as an infrastructure problem, if the browser cannot start.
+      - name: check the browser
+        cmd: node flowguard/bin/flowguard.mjs doctor
+      # Starts your app (server.command in flowguard.config.json), runs every
+      # journey, stops the app. Exit 0 = pass or nothing configured, 1 = a
+      # journey failed, 2 = could not run.
+      - name: run the journeys
+        cmd: node flowguard/bin/flowguard.mjs run
+    timeout: 15m
+    network:
+      # The npm registry is the only host this check needs. The browser itself
+      # is fenced in to your local test server by FlowGuard.
+      egress: [registry.npmjs.org]

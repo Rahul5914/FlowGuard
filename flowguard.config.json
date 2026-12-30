@@ -1,0 +1,15 @@
+{
+  "$comment": "FlowGuard configuration for this repository: journeys run against the TaskPilot demo app. Paths are relative to this file. See flowguard/README.md.",
+  "baseUrl": "http://127.0.0.1:4173",
+  "journeys": "journeys",
+  "server": {
+    "command": "npm run taskpilot:serve",
+    "cwd": ".",
+    "readyPath": "/",
+    "startTimeoutMs": 120000
+  },
+  "report": {
+    "dir": "flowguard-report",
+    "screenshots": "on-failure"
+  }
+}

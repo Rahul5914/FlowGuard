@@ -1,0 +1,44 @@
+{
+  "name": "flowguard-repo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FlowGuard: a portable Chainguard Check that replays user journeys and fails when users cannot recover from a mistake without losing valid work. This repository holds the Check, a demo app and a journey builder.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "taskpilot:dev": "vite apps/taskpilot --host 127.0.0.1 --port 5173 --strictPort",
+    "taskpilot:build": "vite build apps/taskpilot",
+    "taskpilot:serve": "vite build apps/taskpilot && vite preview apps/taskpilot --host 127.0.0.1 --port 4173 --strictPort",
+    "builder:dev": "vite apps/builder --host 127.0.0.1 --port 5174 --strictPort",
+    "builder:build": "vite build apps/builder",
+    "builder:serve": "vite build apps/builder && vite preview apps/builder --host 127.0.0.1 --port 4174 --strictPort",
+    "build": "npm run taskpilot:build && npm run builder:build",
+    "flowguard": "node flowguard/bin/flowguard.mjs run",
+    "flowguard:validate": "node flowguard/bin/flowguard.mjs validate",
+    "flowguard:doctor": "node flowguard/bin/flowguard.mjs doctor",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "node scripts/test.mjs",
+    "test:unit": "node scripts/test.mjs unit",
+    "demo:regress": "node scripts/regression.mjs apply",
+    "demo:fix": "node scripts/regression.mjs revert",
+    "demo:status": "node scripts/regression.mjs status",
+    "verify": "node scripts/verify.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

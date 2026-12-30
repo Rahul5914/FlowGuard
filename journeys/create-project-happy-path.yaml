@@ -1,0 +1,17 @@
+# FlowGuard journey. Check it with: node flowguard/bin/flowguard.mjs validate
+
+flowguard: 1
+journey: Create a project (happy path)
+goal: Create a project with a description and a due date, add a teammate, and see that it was saved with that teammate.
+viewports: [ desktop, mobile ]
+steps:
+  - visit: /projects/new
+  - fill: { label: Project name, value: Website Redesign }
+  - fill: { label: Description, value: Refresh the marketing site before the spring launch. }
+  - fill: { label: Due date, value: 2027-03-15 }
+  - fill: { label: Teammate email, value: priya.shah@example.test }
+  - click: { role: button, name: Create project }
+  - expectText: Project saved
+  - expectText: Website Redesign
+  - expectText: priya.shah@example.test
+  - expectText: Invite pending

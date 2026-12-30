@@ -1,0 +1,11 @@
+{
+  "$comment": "FlowGuard configuration for the second demo app. It assumes the portable check was copied to ./flowguard next to this file.",
+  "baseUrl": "http://127.0.0.1:4310",
+  "journeys": "journeys",
+  "server": {
+    "command": "node server.mjs",
+    "cwd": ".",
+    "readyPath": "/",
+    "startTimeoutMs": 30000
+  }
+}

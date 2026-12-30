@@ -1,0 +1,24 @@
+# FlowGuard journey. Check it with: node flowguard/bin/flowguard.mjs validate
+
+flowguard: 1
+journey: Create a project with the keyboard only
+goal: Create a project without a mouse. Submit with Enter, land on the field that needs fixing, and finish.
+viewports: [ desktop ]
+steps:
+  - visit: /projects/new
+  - fill: { label: Project name, value: Quarterly Planning }
+  - press: Tab
+  - expectFocused: Description
+  - fill: { label: Description, value: Agree on the three goals for next quarter. }
+  - fill: { label: Teammate email, value: jordan.lee@example.test }
+  - rememberFields: [ Project name, Description, Teammate email ]
+  - press: { key: Enter, label: Teammate email }
+  - expectText: Choose a due date
+  - expectFieldsKept
+  - expectFocused: Due date
+  - fill: { label: Due date, value: 2027-06-30 }
+  - expectNoText: Choose a due date
+  - press: { key: Enter, label: Teammate email }
+  - expectText: Project saved
+  - expectText: Quarterly Planning
+  - expectText: jordan.lee@example.test
