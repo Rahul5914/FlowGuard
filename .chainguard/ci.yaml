@@ -30,6 +30,8 @@ checks:
         cmd: node flowguard/bin/flowguard.mjs doctor
       - name: run the journeys
         cmd: node flowguard/bin/flowguard.mjs run
+      - name: verify inline dates after email rejection on phone and laptop
+        cmd: npm run test:date
     timeout: 15m
     network:
       egress: [registry.npmjs.org]
