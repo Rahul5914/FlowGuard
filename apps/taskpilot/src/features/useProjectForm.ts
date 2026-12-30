@@ -43,9 +43,6 @@ export function useProjectForm() {
     const result = validateProject(values);
     setErrors(result.errors);
     setAttempts((count) => count + 1);
-    // Start the next project from a clean slate, but keep the schedule and the
-    // teammate so a second project for the same person is quicker to create.
-    updateValues({ ...values, name: '', description: '' });
     if (!result.ok) {
       return { ok: false, firstInvalid: firstInvalidField(result.errors) };
     }
