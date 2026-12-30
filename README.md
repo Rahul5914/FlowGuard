@@ -19,10 +19,34 @@ track in mind. A coding agent that "fixes" a form and keeps the happy path green
 is exactly who this catches, and the failure message is written so the agent can
 repair it without a human.
 
-> **Status.** The fixed example passes on Windows with Chrome. Local
-> `chainctl checks validate .` accepted the configuration. A hosted Chainguard
-> run remains pending. See the [Windows verification](docs/windows.md)
-> and the [original Linux results](docs/verification-results.md).
+**[Live demo](https://flowguard-rahul5914.vercel.app/) · [Try the form](https://flowguard-rahul5914.vercel.app/projects/new) · [Open Builder](https://flowguard-rahul5914.vercel.app/builder/) · [PR #1](https://github.com/Rahul5914/FlowGuard/pull/1)**
+
+## What the hosted check caught
+
+We deliberately cleared two fields on a rejected submission. Both happy paths still passed.
+On desktop and mobile, [line 19](journeys/recover-from-invalid-teammate-email.yaml#L19)
+reported that Project name and Description became empty. The keyboard journey caught it too.
+
+| Chainguard run | Browser journeys | Date recovery | Unit suite |
+| --- | --- | --- | --- |
+| [Planted reset · 77ed6d5](https://github.com/Rahul5914/FlowGuard/runs/163202543848) | 2 passed, 3 failed | Passed | Failed |
+| [Fixed · 9e39b1a](https://github.com/Rahul5914/FlowGuard/runs/163202951169) | 5 passed | Passed | Passed |
+
+The unit suite also detected the applied demo patch. The [fix](https://github.com/Rahul5914/FlowGuard/commit/9e39b1a7801a32b97ed08ef42ed722869412e3a1)
+removed three lines from the form. Both hosted runs used identical journey files
+(`sha256:32a7730a61b1abaab71314f2d62f78b7e8f8b242f2fff61b6b58e08a0d632921`).
+
+[Chainguard failure](https://chainbox-console.chainguard.app/org/a78b8957ae290e46a192855f2151a65148fbf1ff/runs/e81a5c7d-52b5-473f-b8bf-2ae54c09c4fa) · [Chainguard pass](https://chainbox-console.chainguard.app/org/a78b8957ae290e46a192855f2151a65148fbf1ff/runs/570300f8-ffbd-45e2-846b-e2ec699c97ae) · [Journey job](https://github.com/Rahul5914/FlowGuard/runs/163203131209) · [Windows](docs/windows.md) · [Linux](docs/verification-results.md)
+
+### What Firedrill found
+
+In a separate test of the normal app, a simulated laptop user paused to interpret
+the date. We added a written date directly below the input. Both simulated users
+finished both runs. This small comparison does not establish a speed improvement.
+
+[First report](https://app.firedrill.run/simulations/e4a6e54f-e545-43b3-9b97-ac5d644ce1b0/results) · [Replay at 0:22](https://app.firedrill.run/simulations/e4a6e54f-e545-43b3-9b97-ac5d644ce1b0?tab=sessions) · [Repeat report](https://app.firedrill.run/simulations/0072d410-cd20-4d2c-9bed-7af95803fe50/results) · [Replay at 0:15](https://app.firedrill.run/simulations/0072d410-cd20-4d2c-9bed-7af95803fe50?tab=sessions) · [Comparison notes](docs/firedrill-date.md)
+
+Run links may require GitHub, Chainguard or Firedrill workspace access.
 
 ## Quick start (about 5 minutes)
 
@@ -279,8 +303,6 @@ finding, the inline confirmation and the two-device retest.
 ## Limitations
 
 - **Chromium only.** No Firefox or WebKit.
-- **Hosted execution pending.** The local Chainguard validator accepted the
-  configuration. Browser availability and network policy still need a real PR run.
 - **No replay ingestion.** A person watches the replay and writes the steps.
   The Builder helps with that and does not read any replay format.
 - **Accessible names only.** Fields are found by label and controls by role and
@@ -299,10 +321,9 @@ finding, the inline confirmation and the two-device retest.
 
 ## Authors and licence
 
-Authors: _to be added by the repository owner._
+Team Random · [Rahul Kumar](https://github.com/Rahul5914) and [Rima Roy](https://github.com/rima-123)
 
-Licence: _to be chosen by the repository owner._ Checkmate requires an open
-source licence for every entry, so add a `LICENSE` file before submitting.
+Released under the [MIT License](LICENSE).
 
 This project did not start from one of the Chainguard examples. The check file
 follows the pattern of the "Browser tests with Playwright" example in the

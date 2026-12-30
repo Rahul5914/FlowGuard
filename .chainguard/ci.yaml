@@ -1,6 +1,6 @@
 # Chainguard Checks for the FlowGuard repository.
 #
-# Local Windows validation passed. Hosted microVM execution still needs a PR.
+# See PR #1 for hosted runs before and after the form fix.
 #
 # The date check is independent so a journey failure cannot hide its result.
 version: 1
